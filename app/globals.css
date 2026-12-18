@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Thin, unobtrusive scrollbars for data-heavy demo screens. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(203 213 225) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(203 213 225);
+  border-radius: 9999px;
+}
+
+/* Glow horizon — one-shot CSS animation. Only transform and opacity animate,
+   so the compositor can reuse each blurred arc as a cached texture. */
+.glow-horizon {
+  animation-duration: 2s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  transform-origin: center;
+}
+
+.glow-horizon--top {
+  animation-name: glow-horizon-top;
+}
+
+.glow-horizon--bottom {
+  animation-name: glow-horizon-bottom;
+}
+
+.glow-horizon--left {
+  animation-name: glow-horizon-left;
+}
+
+.glow-horizon--right {
+  animation-name: glow-horizon-right;
+}
+
+@keyframes glow-horizon-top {
+  from {
+    transform: translate3d(0, -100%, 0) scaleY(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, -50%, 0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-horizon-bottom {
+  from {
+    transform: translate3d(0, 100%, 0) scaleY(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 50%, 0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-horizon-left {
+  from {
+    transform: translate3d(100%, 0, 0) scaleX(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(50%, 0, 0) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-horizon-right {
+  from {
+    transform: translate3d(-100%, 0, 0) scaleX(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(-50%, 0, 0) scaleX(1);
+    opacity: 1;
+  }
+}
+
+.glow-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 100%;
+  animation-duration: 2s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  transform-origin: center;
+}
+
+.glow-horizon--top .glow-arc,
+.glow-horizon--bottom .glow-arc {
+  animation-name: glow-arc-y;
+}
+
+.glow-horizon--left .glow-arc,
+.glow-horizon--right .glow-arc {
+  animation-name: glow-arc-x;
+}
+
+.glow-horizon--top .glow-arc,
+.glow-horizon--right .glow-arc {
+  --gh-from: 40%;
+}
+
+.glow-horizon--bottom .glow-arc,
+.glow-horizon--left .glow-arc {
+  --gh-from: -40%;
+}
+
+@keyframes glow-arc-y {
+  from {
+    transform: translate3d(0, var(--gh-from, 0), 0) scale(var(--gh-scale, 1));
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(var(--gh-scale, 1));
+  }
+}
+
+@keyframes glow-arc-x {
+  from {
+    transform: translate3d(var(--gh-from, 0), 0, 0) scale(var(--gh-scale, 1));
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(var(--gh-scale, 1));
+  }
+}
+
+.glow-arc--white {
+  box-shadow: 0 -4px 23px 0 #ffffffb5;
+}
+
+.glow-arc--violet {
+  filter: blur(31px);
+}
+
+.glow-arc--indigo {
+  filter: blur(21px);
+}
+
+.glow-arc--black {
+  filter: blur(51px);
+}
+
+/* Blur is expensive to rasterize, so lower it on small screens. */
+@media (max-width: 640px) {
+  .glow-arc--violet {
+    filter: blur(20px);
+  }
+
+  .glow-arc--indigo {
+    filter: blur(14px);
+  }
+
+  .glow-arc--black {
+    filter: blur(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-horizon,
+  .glow-arc {
+    animation: none;
+    opacity: 1;
+  }
+
+  .glow-horizon--top {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .glow-horizon--bottom {
+    transform: translate3d(0, 50%, 0);
+  }
+
+  .glow-horizon--left {
+    transform: translate3d(50%, 0, 0);
+  }
+
+  .glow-horizon--right {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .glow-arc {
+    transform: scale(var(--gh-scale, 1));
+  }
+}
