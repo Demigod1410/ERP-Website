@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PLAC-001",
+    "studentId": "STU-006",
+    "companyId": "COMP-006",
+    "driveId": "DRIVE-006",
+    "ctc": 480000,
+    "jobTitle": "Graduate Engineer Trainee",
+    "selectionDate": "2026-11-30T10:12:17.174Z",
+    "offerLetter": "offer-letters/lnt-ananya.pdf",
+    "status": "selected",
+    "createdAt": "2026-11-30T10:12:17.174Z",
+    "updatedAt": "2026-11-30T10:12:17.174Z"
+  },
+  {
+    "id": "PLAC-002",
+    "studentId": "STU-007",
+    "companyId": "COMP-006",
+    "driveId": "DRIVE-006",
+    "ctc": 480000,
+    "jobTitle": "Graduate Engineer Trainee",
+    "selectionDate": "2026-11-30T10:12:17.174Z",
+    "offerLetter": "offer-letters/lnt-karan.pdf",
+    "status": "selected",
+    "createdAt": "2026-11-30T10:12:17.174Z",
+    "updatedAt": "2026-11-30T10:12:17.174Z"
+  },
+  {
+    "id": "PLAC-003",
+    "studentId": "STU-008",
+    "companyId": "COMP-001",
+    "driveId": "DRIVE-001",
+    "ctc": 650000,
+    "jobTitle": "Software Engineer",
+    "selectionDate": "2026-12-02T10:12:17.174Z",
+    "offerLetter": "offer-letters/techmahindra-neha.pdf",
+    "status": "selected",
+    "createdAt": "2026-12-02T10:12:17.174Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "PLAC-004",
+    "studentId": "STU-010",
+    "companyId": "COMP-004",
+    "driveId": "DRIVE-005",
+    "ctc": 600000,
+    "jobTitle": "Assistant System Engineer",
+    "selectionDate": "2026-11-27T10:12:17.174Z",
+    "offerLetter": "offer-letters/tcs-meera.pdf",
+    "status": "selected",
+    "createdAt": "2026-11-27T10:12:17.174Z",
+    "updatedAt": "2026-11-27T10:12:17.174Z"
+  }
+]

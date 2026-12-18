@@ -1,0 +1,62 @@
+[
+  {
+    "id": "NOTIF-001",
+    "userId": "USR-001",
+    "type": "application-update",
+    "title": "Application under review",
+    "message": "Your application for Tech Mahindra is being reviewed by the placement team.",
+    "relatedId": "APP-001",
+    "read": false,
+    "createdAt": "2026-12-03T10:12:17.174Z"
+  },
+  {
+    "id": "NOTIF-002",
+    "userId": "USR-001",
+    "type": "interview-schedule",
+    "title": "Technical interview scheduled",
+    "message": "Your Tech Mahindra technical interview is scheduled in two days at 10:00 AM.",
+    "relatedId": "INT-001",
+    "read": false,
+    "createdAt": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "NOTIF-003",
+    "userId": "USR-002",
+    "type": "application-update",
+    "title": "You have been shortlisted",
+    "message": "Infosys has shortlisted your application for the Systems Engineer role.",
+    "relatedId": "APP-002",
+    "read": true,
+    "createdAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "NOTIF-004",
+    "userId": "USR-004",
+    "type": "interview-schedule",
+    "title": "Interview reminder",
+    "message": "Your technical interview with Tech Mahindra is tomorrow at 2:00 PM.",
+    "relatedId": "INT-003",
+    "read": false,
+    "createdAt": "2026-12-04T05:24:17.174Z"
+  },
+  {
+    "id": "NOTIF-005",
+    "userId": "USR-006",
+    "type": "placement-result",
+    "title": "Congratulations on your placement",
+    "message": "You have been placed at Larsen & Toubro. Your offer letter is available in documents.",
+    "relatedId": "PLAC-001",
+    "read": false,
+    "createdAt": "2026-12-01T10:12:17.174Z"
+  },
+  {
+    "id": "NOTIF-006",
+    "userId": "USR-ADMIN-001",
+    "type": "announcement",
+    "title": "Weekly placement summary",
+    "message": "4 students placed this month. 12 applications are awaiting review.",
+    "relatedId": null,
+    "read": false,
+    "createdAt": "2026-12-03T10:12:17.174Z"
+  }
+]

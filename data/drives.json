@@ -1,0 +1,191 @@
+[
+  {
+    "id": "DRIVE-001",
+    "companyId": "COMP-001",
+    "title": "Tech Mahindra Campus Drive 2027",
+    "role": "Software Engineer",
+    "description": "Build and maintain modern web applications with the digital engineering team.",
+    "location": "Mumbai",
+    "employmentType": "full-time",
+    "ctc": 650000,
+    "minCgpa": 7.5,
+    "maxBacklogs": 2,
+    "eligibleDepartments": [
+      "Computer Science",
+      "Information Technology",
+      "Electronics & Communication"
+    ],
+    "eligibleGraduationYears": [
+      2027
+    ],
+    "requiredSkills": [
+      "JavaScript",
+      "React",
+      "Node.js"
+    ],
+    "qualifications": "B.Tech / B.E. in a relevant discipline",
+    "applicationOpeningDate": "2026-11-28T10:12:17.174Z",
+    "applicationClosingDate": "2026-12-11T10:12:17.174Z",
+    "driveDate": "2026-12-18T10:12:17.174Z",
+    "status": "open",
+    "createdAt": "2026-11-24T10:12:17.174Z",
+    "updatedAt": "2026-12-03T10:12:17.174Z"
+  },
+  {
+    "id": "DRIVE-002",
+    "companyId": "COMP-002",
+    "title": "Infosys Systems Engineer Hiring",
+    "role": "Systems Engineer",
+    "description": "Work on enterprise applications, cloud migration and digital transformation projects.",
+    "location": "Pune",
+    "employmentType": "full-time",
+    "ctc": 550000,
+    "minCgpa": 8,
+    "maxBacklogs": 1,
+    "eligibleDepartments": [
+      "Computer Science",
+      "Information Technology",
+      "Electrical Engineering"
+    ],
+    "eligibleGraduationYears": [
+      2027
+    ],
+    "requiredSkills": [
+      "Java",
+      "Spring Boot",
+      "SQL"
+    ],
+    "qualifications": "B.Tech / B.E. with 60% aggregate",
+    "applicationOpeningDate": "2026-12-01T10:12:17.174Z",
+    "applicationClosingDate": "2026-12-14T10:12:17.174Z",
+    "driveDate": "2026-12-25T10:12:17.174Z",
+    "status": "open",
+    "createdAt": "2026-11-25T10:12:17.174Z",
+    "updatedAt": "2026-12-03T10:12:17.174Z"
+  },
+  {
+    "id": "DRIVE-003",
+    "companyId": "COMP-003",
+    "title": "Wipro Elite National Talent Hunt",
+    "role": "Project Engineer",
+    "description": "A structured hiring programme for early-career engineers across technology teams.",
+    "location": "Bengaluru",
+    "employmentType": "full-time",
+    "ctc": 500000,
+    "minCgpa": 7,
+    "maxBacklogs": 2,
+    "eligibleDepartments": [
+      "Electronics & Communication",
+      "Mechanical Engineering",
+      "Electrical Engineering"
+    ],
+    "eligibleGraduationYears": [
+      2027,
+      2028
+    ],
+    "requiredSkills": [
+      "C Programming",
+      "Data Structures"
+    ],
+    "qualifications": "B.Tech / B.E.",
+    "applicationOpeningDate": "2026-12-02T10:12:17.174Z",
+    "applicationClosingDate": "2026-12-09T10:12:17.174Z",
+    "driveDate": "2026-12-14T10:12:17.174Z",
+    "status": "open",
+    "createdAt": "2026-11-26T10:12:17.174Z",
+    "updatedAt": "2026-12-03T10:12:17.174Z"
+  },
+  {
+    "id": "DRIVE-004",
+    "companyId": "COMP-005",
+    "title": "Accenture Technology Analyst Drive",
+    "role": "Technology Analyst",
+    "description": "Consulting and technology delivery role with exposure to cloud platforms.",
+    "location": "Hyderabad",
+    "employmentType": "full-time",
+    "ctc": 720000,
+    "minCgpa": 8.5,
+    "maxBacklogs": 0,
+    "eligibleDepartments": [
+      "Computer Science",
+      "Information Technology"
+    ],
+    "eligibleGraduationYears": [
+      2027
+    ],
+    "requiredSkills": [
+      "Python",
+      "Cloud",
+      "SQL"
+    ],
+    "qualifications": "B.Tech / B.E. with no active backlogs",
+    "applicationOpeningDate": "2026-12-03T10:12:17.174Z",
+    "applicationClosingDate": "2026-12-16T10:12:17.174Z",
+    "driveDate": "2026-12-28T10:12:17.174Z",
+    "status": "open",
+    "createdAt": "2026-11-29T10:12:17.174Z",
+    "updatedAt": "2026-12-03T10:12:17.174Z"
+  },
+  {
+    "id": "DRIVE-005",
+    "companyId": "COMP-004",
+    "title": "TCS Ninja Recruitment 2027",
+    "role": "Assistant System Engineer",
+    "description": "Entry-level software engineering role with TCS digital delivery units.",
+    "location": "Delhi",
+    "employmentType": "full-time",
+    "ctc": 600000,
+    "minCgpa": 7.5,
+    "maxBacklogs": 1,
+    "eligibleDepartments": [
+      "Computer Science",
+      "Information Technology",
+      "Electronics & Communication"
+    ],
+    "eligibleGraduationYears": [
+      2027
+    ],
+    "requiredSkills": [
+      "Programming",
+      "Problem Solving",
+      "Communication"
+    ],
+    "qualifications": "B.Tech / B.E.",
+    "applicationOpeningDate": "2026-11-14T10:12:17.174Z",
+    "applicationClosingDate": "2026-12-01T10:12:17.174Z",
+    "driveDate": "2026-12-07T10:12:17.174Z",
+    "status": "applications-closed",
+    "createdAt": "2026-11-09T10:12:17.174Z",
+    "updatedAt": "2026-12-01T10:12:17.174Z"
+  },
+  {
+    "id": "DRIVE-006",
+    "companyId": "COMP-006",
+    "title": "L&T Graduate Engineer Trainee",
+    "role": "Graduate Engineer Trainee",
+    "description": "Site engineering and project execution role for civil and mechanical graduates.",
+    "location": "Chennai",
+    "employmentType": "full-time",
+    "ctc": 480000,
+    "minCgpa": 7,
+    "maxBacklogs": 1,
+    "eligibleDepartments": [
+      "Civil Engineering",
+      "Mechanical Engineering"
+    ],
+    "eligibleGraduationYears": [
+      2027
+    ],
+    "requiredSkills": [
+      "AutoCAD",
+      "Project Management"
+    ],
+    "qualifications": "B.Tech / B.E. in Civil or Mechanical",
+    "applicationOpeningDate": "2026-11-04T10:12:17.174Z",
+    "applicationClosingDate": "2026-11-24T10:12:17.174Z",
+    "driveDate": "2026-11-30T10:12:17.174Z",
+    "status": "completed",
+    "createdAt": "2026-10-30T10:12:17.174Z",
+    "updatedAt": "2026-11-30T10:12:17.174Z"
+  }
+]
