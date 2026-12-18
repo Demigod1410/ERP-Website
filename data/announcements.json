@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ANN-001",
+    "title": "Tech Mahindra drive now open",
+    "message": "Applications are open for the Tech Mahindra Software Engineer role. Eligible students from CSE, IT and ECE can apply before the deadline.",
+    "type": "drive-announcement",
+    "audience": "all",
+    "department": null,
+    "studentId": null,
+    "createdAt": "2026-11-29T10:12:17.174Z",
+    "createdBy": "USR-ADMIN-001"
+  },
+  {
+    "id": "ANN-002",
+    "title": "Resume verification deadline",
+    "message": "Upload your latest resume and get it verified by the placement cell before applying to upcoming drives.",
+    "type": "general",
+    "audience": "all",
+    "department": null,
+    "studentId": null,
+    "createdAt": "2026-12-01T10:12:17.174Z",
+    "createdBy": "USR-ADMIN-001"
+  },
+  {
+    "id": "ANN-003",
+    "title": "Infosys application deadline approaching",
+    "message": "The Infosys Systems Engineer application window closes in 10 days. Complete your profile and apply early.",
+    "type": "deadline-reminder",
+    "audience": "all",
+    "department": null,
+    "studentId": null,
+    "createdAt": "2026-12-03T10:12:17.174Z",
+    "createdBy": "USR-ADMIN-001"
+  },
+  {
+    "id": "ANN-004",
+    "title": "Pre-placement talk for CSE students",
+    "message": "A pre-placement talk for Computer Science students will be held on Friday at 11:00 AM in the auditorium.",
+    "type": "general",
+    "audience": "department",
+    "department": "Computer Science",
+    "studentId": null,
+    "createdAt": "2026-12-02T10:12:17.174Z",
+    "createdBy": "USR-ADMIN-001"
+  }
+]

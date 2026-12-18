@@ -1,0 +1,134 @@
+[
+  {
+    "id": "APP-001",
+    "studentId": "STU-001",
+    "driveId": "DRIVE-001",
+    "companyId": "COMP-001",
+    "appliedDate": "2026-11-29T10:12:17.174Z",
+    "resumeId": "DOC-001",
+    "status": "under-review",
+    "adminRemarks": "Profile meets the eligibility criteria.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-002",
+    "studentId": "STU-002",
+    "driveId": "DRIVE-002",
+    "companyId": "COMP-002",
+    "appliedDate": "2026-12-02T10:12:17.174Z",
+    "resumeId": null,
+    "status": "shortlisted",
+    "adminRemarks": "Strong academic record; moved to technical round.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-003",
+    "studentId": "STU-003",
+    "driveId": "DRIVE-003",
+    "companyId": "COMP-003",
+    "appliedDate": "2026-12-03T10:12:17.174Z",
+    "resumeId": null,
+    "status": "applied",
+    "adminRemarks": "",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-004",
+    "studentId": "STU-004",
+    "driveId": "DRIVE-001",
+    "companyId": "COMP-001",
+    "appliedDate": "2026-11-30T10:12:17.174Z",
+    "resumeId": null,
+    "status": "technical-interview",
+    "adminRemarks": "Cleared aptitude round.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-005",
+    "studentId": "STU-005",
+    "driveId": "DRIVE-003",
+    "companyId": "COMP-003",
+    "appliedDate": "2026-12-03T10:12:17.174Z",
+    "resumeId": null,
+    "status": "applied",
+    "adminRemarks": "",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-006",
+    "studentId": "STU-006",
+    "driveId": "DRIVE-006",
+    "companyId": "COMP-006",
+    "appliedDate": "2026-11-20T10:12:17.174Z",
+    "resumeId": null,
+    "status": "selected",
+    "adminRemarks": "Selected after final round.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-007",
+    "studentId": "STU-007",
+    "driveId": "DRIVE-006",
+    "companyId": "COMP-006",
+    "appliedDate": "2026-11-21T10:12:17.174Z",
+    "resumeId": null,
+    "status": "selected",
+    "adminRemarks": "Offer rolled out.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-008",
+    "studentId": "STU-008",
+    "driveId": "DRIVE-001",
+    "companyId": "COMP-001",
+    "appliedDate": "2026-12-01T10:12:17.174Z",
+    "resumeId": null,
+    "status": "selected",
+    "adminRemarks": "Offer rolled out.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-009",
+    "studentId": "STU-009",
+    "driveId": "DRIVE-002",
+    "companyId": "COMP-002",
+    "appliedDate": "2026-12-02T10:12:17.174Z",
+    "resumeId": null,
+    "status": "under-review",
+    "adminRemarks": "",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-010",
+    "studentId": "STU-010",
+    "driveId": "DRIVE-005",
+    "companyId": "COMP-004",
+    "appliedDate": "2026-11-26T10:12:17.174Z",
+    "resumeId": null,
+    "status": "selected",
+    "adminRemarks": "Selected in TCS Ninja.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-011",
+    "studentId": "STU-002",
+    "driveId": "DRIVE-001",
+    "companyId": "COMP-001",
+    "appliedDate": "2026-12-02T10:12:17.174Z",
+    "resumeId": null,
+    "status": "shortlisted",
+    "adminRemarks": "Shortlisted for the technical round.",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  },
+  {
+    "id": "APP-012",
+    "studentId": "STU-004",
+    "driveId": "DRIVE-004",
+    "companyId": "COMP-005",
+    "appliedDate": "2026-12-03T10:12:17.174Z",
+    "resumeId": null,
+    "status": "applied",
+    "adminRemarks": "",
+    "lastUpdated": "2026-12-03T22:12:17.174Z"
+  }
+]

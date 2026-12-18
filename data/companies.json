@@ -1,0 +1,74 @@
+[
+  {
+    "id": "COMP-001",
+    "name": "Tech Mahindra",
+    "industry": "Information Technology",
+    "website": "https://www.techmahindra.com",
+    "description": "Leading IT services and consulting company with a strong campus hiring programme.",
+    "hrContact": "Rohit Sharma",
+    "hrEmail": "rohit.sharma@techmahindra.com",
+    "hrPhone": "+91 98765 43210",
+    "location": "Mumbai, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "COMP-002",
+    "name": "Infosys",
+    "industry": "Information Technology",
+    "website": "https://www.infosys.com",
+    "description": "Global leader in next-generation digital services and consulting.",
+    "hrContact": "Priya Singh",
+    "hrEmail": "priya.singh@infosys.com",
+    "hrPhone": "+91 98765 43211",
+    "location": "Pune, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "COMP-003",
+    "name": "Wipro",
+    "industry": "Information Technology",
+    "website": "https://www.wipro.com",
+    "description": "Information technology, consulting and business process services company.",
+    "hrContact": "Amit Patel",
+    "hrEmail": "amit.patel@wipro.com",
+    "hrPhone": "+91 98765 43212",
+    "location": "Bengaluru, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "COMP-004",
+    "name": "Tata Consultancy Services",
+    "industry": "IT Services",
+    "website": "https://www.tcs.com",
+    "description": "IT services, consulting and business solutions organisation.",
+    "hrContact": "Sunita Rao",
+    "hrEmail": "sunita.rao@tcs.com",
+    "hrPhone": "+91 98765 43213",
+    "location": "Delhi, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "COMP-005",
+    "name": "Accenture",
+    "industry": "Consulting",
+    "website": "https://www.accenture.com",
+    "description": "Professional services company with capabilities in digital, cloud and security.",
+    "hrContact": "Vikram Singh",
+    "hrEmail": "vikram.singh@accenture.com",
+    "hrPhone": "+91 98765 43214",
+    "location": "Hyderabad, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "COMP-006",
+    "name": "Larsen & Toubro",
+    "industry": "Engineering & Construction",
+    "website": "https://www.larsentoubro.com",
+    "description": "Indian multinational conglomerate in engineering, construction and manufacturing.",
+    "hrContact": "Kavita Desai",
+    "hrEmail": "kavita.desai@lnt.com",
+    "hrPhone": "+91 98765 43215",
+    "location": "Chennai, India",
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  }
+]

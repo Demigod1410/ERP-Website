@@ -1,0 +1,74 @@
+[
+  {
+    "id": "DOC-001",
+    "name": "John Carter Resume",
+    "type": "resume",
+    "size": 248000,
+    "ownerId": "STU-001",
+    "uploadDate": "2026-11-24T10:12:17.174Z",
+    "url": "storage/resumes/john-carter.pdf"
+  },
+  {
+    "id": "DOC-002",
+    "name": "Priya Patel Resume",
+    "type": "resume",
+    "size": 196000,
+    "ownerId": "STU-002",
+    "uploadDate": "2026-11-25T10:12:17.174Z",
+    "url": "storage/resumes/priya-patel.pdf"
+  },
+  {
+    "id": "DOC-003",
+    "name": "Sneha Singh Resume",
+    "type": "resume",
+    "size": 312000,
+    "ownerId": "STU-004",
+    "uploadDate": "2026-11-26T10:12:17.174Z",
+    "url": "storage/resumes/sneha-singh.pdf"
+  },
+  {
+    "id": "DOC-004",
+    "name": "Semester Marksheet",
+    "type": "academic",
+    "size": 540000,
+    "ownerId": "STU-001",
+    "uploadDate": "2026-11-27T10:12:17.174Z",
+    "url": "storage/academic-documents/john-carter-marksheet.pdf"
+  },
+  {
+    "id": "DOC-005",
+    "name": "Cloud Fundamentals Certificate",
+    "type": "certificate",
+    "size": 420000,
+    "ownerId": "STU-008",
+    "uploadDate": "2026-11-28T10:12:17.174Z",
+    "url": "storage/certificates/neha-cloud.pdf"
+  },
+  {
+    "id": "DOC-006",
+    "name": "L&T Offer Letter",
+    "type": "offer-letter",
+    "size": 180000,
+    "ownerId": "STU-007",
+    "uploadDate": "2026-11-29T10:12:17.174Z",
+    "url": "storage/offer-letters/lnt-karan.pdf"
+  },
+  {
+    "id": "DOC-007",
+    "name": "Aadhaar Verification",
+    "type": "other",
+    "size": 240000,
+    "ownerId": "STU-006",
+    "uploadDate": "2026-11-30T10:12:17.174Z",
+    "url": "storage/placement-documents/ananya-id.pdf"
+  },
+  {
+    "id": "DOC-008",
+    "name": "Tech Mahindra Offer Letter",
+    "type": "offer-letter",
+    "size": 190000,
+    "ownerId": "STU-008",
+    "uploadDate": "2026-12-01T10:12:17.174Z",
+    "url": "storage/offer-letters/techmahindra-neha.pdf"
+  }
+]
