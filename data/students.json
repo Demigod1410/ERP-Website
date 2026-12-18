@@ -1,0 +1,218 @@
+[
+  {
+    "id": "STU-001",
+    "userId": "USR-001",
+    "fullName": "John Carter",
+    "email": "john.carter@campusplacement.edu",
+    "studentId": "2027-CS-001",
+    "department": "Computer Science",
+    "graduationYear": 2027,
+    "cgpa": 8.8,
+    "backlogs": 0,
+    "phone": "+91 98765 10001",
+    "skills": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Python"
+    ],
+    "resumeId": "DOC-001",
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-002",
+    "userId": "USR-002",
+    "fullName": "Priya Patel",
+    "email": "priya.patel@campusplacement.edu",
+    "studentId": "2027-IT-003",
+    "department": "Information Technology",
+    "graduationYear": 2027,
+    "cgpa": 9.2,
+    "backlogs": 0,
+    "phone": "+91 98765 10002",
+    "skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "Angular"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-003",
+    "userId": "USR-003",
+    "fullName": "Rohit Kumar",
+    "email": "rohit.kumar@campusplacement.edu",
+    "studentId": "2027-EC-007",
+    "department": "Electronics & Communication",
+    "graduationYear": 2027,
+    "cgpa": 7.5,
+    "backlogs": 1,
+    "phone": "+91 98765 10003",
+    "skills": [
+      "Embedded C",
+      "Python",
+      "MATLAB"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-004",
+    "userId": "USR-004",
+    "fullName": "Sneha Singh",
+    "email": "sneha.singh@campusplacement.edu",
+    "studentId": "2027-CS-010",
+    "department": "Computer Science",
+    "graduationYear": 2027,
+    "cgpa": 9,
+    "backlogs": 0,
+    "phone": "+91 98765 10004",
+    "skills": [
+      "Full Stack Development",
+      "React",
+      "Node.js",
+      "Docker"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-005",
+    "userId": "USR-005",
+    "fullName": "Vikram Sharma",
+    "email": "vikram.sharma@campusplacement.edu",
+    "studentId": "2027-ME-015",
+    "department": "Mechanical Engineering",
+    "graduationYear": 2027,
+    "cgpa": 8.1,
+    "backlogs": 0,
+    "phone": "+91 98765 10005",
+    "skills": [
+      "AutoCAD",
+      "SolidWorks",
+      "MATLAB",
+      "Python"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-006",
+    "userId": "USR-006",
+    "fullName": "Ananya Roy",
+    "email": "ananya.roy@campusplacement.edu",
+    "studentId": "2027-CE-020",
+    "department": "Civil Engineering",
+    "graduationYear": 2027,
+    "cgpa": 8.3,
+    "backlogs": 0,
+    "phone": "+91 98765 10006",
+    "skills": [
+      "AutoCAD",
+      "Revit",
+      "Project Management"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-007",
+    "userId": "USR-007",
+    "fullName": "Karan Mehta",
+    "email": "karan.mehta@campusplacement.edu",
+    "studentId": "2027-EE-025",
+    "department": "Electrical Engineering",
+    "graduationYear": 2027,
+    "cgpa": 8.7,
+    "backlogs": 0,
+    "phone": "+91 98765 10007",
+    "skills": [
+      "C++",
+      "Python",
+      "Power Systems"
+    ],
+    "resumeId": null,
+    "placementStatus": "placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-008",
+    "userId": "USR-008",
+    "fullName": "Neha Joshi",
+    "email": "neha.joshi@campusplacement.edu",
+    "studentId": "2027-CS-030",
+    "department": "Computer Science",
+    "graduationYear": 2027,
+    "cgpa": 9.1,
+    "backlogs": 0,
+    "phone": "+91 98765 10008",
+    "skills": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "AWS"
+    ],
+    "resumeId": null,
+    "placementStatus": "placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-009",
+    "userId": "USR-009",
+    "fullName": "Aditya Nair",
+    "email": "aditya.nair@campusplacement.edu",
+    "studentId": "2028-IT-041",
+    "department": "Information Technology",
+    "graduationYear": 2028,
+    "cgpa": 7.9,
+    "backlogs": 0,
+    "phone": "+91 98765 10009",
+    "skills": [
+      "Python",
+      "Django",
+      "MySQL"
+    ],
+    "resumeId": null,
+    "placementStatus": "not_placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  },
+  {
+    "id": "STU-010",
+    "userId": "USR-010",
+    "fullName": "Meera Iyer",
+    "email": "meera.iyer@campusplacement.edu",
+    "studentId": "2027-CS-044",
+    "department": "Computer Science",
+    "graduationYear": 2027,
+    "cgpa": 8.4,
+    "backlogs": 0,
+    "phone": "+91 98765 10010",
+    "skills": [
+      "Data Analysis",
+      "SQL",
+      "Tableau",
+      "Python"
+    ],
+    "resumeId": null,
+    "placementStatus": "placed",
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:12:17.174Z"
+  }
+]

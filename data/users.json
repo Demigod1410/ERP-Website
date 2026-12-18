@@ -1,0 +1,101 @@
+[
+  {
+    "id": "USR-ADMIN-001",
+    "name": "Placement Officer",
+    "email": "admin@campusplacement.edu",
+    "passwordHash": "demo$3f708bf99ab7e362",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-001",
+    "name": "John Carter",
+    "email": "john.carter@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-002",
+    "name": "Priya Patel",
+    "email": "priya.patel@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-003",
+    "name": "Rohit Kumar",
+    "email": "rohit.kumar@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-004",
+    "name": "Sneha Singh",
+    "email": "sneha.singh@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-005",
+    "name": "Vikram Sharma",
+    "email": "vikram.sharma@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-006",
+    "name": "Ananya Roy",
+    "email": "ananya.roy@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-007",
+    "name": "Karan Mehta",
+    "email": "karan.mehta@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-008",
+    "name": "Neha Joshi",
+    "email": "neha.joshi@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-009",
+    "name": "Aditya Nair",
+    "email": "aditya.nair@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "USR-010",
+    "name": "Meera Iyer",
+    "email": "meera.iyer@campusplacement.edu",
+    "passwordHash": "demo$8aae8b8cd44a0021",
+    "role": "student",
+    "isActive": true,
+    "createdAt": "2026-01-01T10:00:00.000Z"
+  }
+]
