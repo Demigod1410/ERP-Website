@@ -56,6 +56,24 @@ export interface Session {
   email: string
 }
 
+export interface ScannedProfileFields {
+  fullName?: string
+  email?: string
+  phone?: string
+  department?: string
+  graduationYear?: number
+  cgpa?: number
+  backlogs?: number
+  skills?: string[]
+}
+
+export interface ResumeScanSaveResult {
+  documentId: string
+  savedFields: Array<{ label: string; value: string }>
+  addedSkills: string[]
+  warnings: string[]
+}
+
 interface DataState {
   users: User[]
   students: Student[]
@@ -131,6 +149,11 @@ interface StoreContextValue {
   savePlacement: (input: Omit<Placement, 'id' | 'createdAt' | 'updatedAt'>, id?: string) => void
   deletePlacement: (id: string) => void
   saveDocument: (input: Omit<Document, 'id' | 'uploadDate' | 'ownerId'>, ownerId: string) => void
+  saveResumeWithScan: (
+    docInput: Omit<Document, 'id' | 'uploadDate' | 'ownerId' | 'type'>,
+    extracted: ScannedProfileFields,
+    ownerId: string
+  ) => ResumeScanSaveResult
   deleteDocument: (id: string) => void
   saveAnnouncement: (input: Omit<Announcement, 'id' | 'createdAt' | 'createdBy'>) => void
   deleteAnnouncement: (id: string) => void
@@ -567,6 +590,154 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     []
   )
 
+  const saveResumeWithScan = useCallback(
+    (
+      docInput: Omit<Document, 'id' | 'uploadDate' | 'ownerId' | 'type'>,
+      extracted: ScannedProfileFields,
+      ownerId: string
+    ): ResumeScanSaveResult => {
+      const parsedDoc = documentSchema
+        .omit({ id: true, uploadDate: true, ownerId: true })
+        .safeParse({ ...docInput, type: 'resume' })
+      if (!parsedDoc.success) fail(parsedDoc)
+
+      const student = data.students.find((entry) => entry.id === ownerId)
+      if (!student) throw new Error('Student profile not found.')
+
+      const savedFields: Array<{ label: string; value: string }> = []
+      const warnings: string[] = []
+      const now = todayIso()
+      const newDoc: Document = {
+        ...parsedDoc.data,
+        id: generateId('DOC'),
+        ownerId,
+        uploadDate: now,
+      }
+
+      const nextStudent: Student = {
+        ...student,
+        resumeId: newDoc.id,
+        updatedAt: now,
+      }
+
+      if (extracted.fullName && extracted.fullName.trim().length >= 2) {
+        nextStudent.fullName = extracted.fullName.trim()
+        savedFields.push({ label: 'Full name', value: nextStudent.fullName })
+      }
+
+      if (extracted.email) {
+        const normalizedEmail = extracted.email.trim().toLowerCase()
+        const emailValid = z.string().email().safeParse(normalizedEmail).success
+        const emailConflict = data.users.some(
+          (user) => user.email.toLowerCase() === normalizedEmail && user.id !== student.userId
+        )
+        if (emailValid && !emailConflict) {
+          nextStudent.email = normalizedEmail
+          savedFields.push({ label: 'Email', value: normalizedEmail })
+        } else if (emailConflict) {
+          warnings.push(`Email "${normalizedEmail}" is already linked to another account, so your existing email was kept.`)
+        }
+      }
+
+      if (extracted.phone && extracted.phone.trim()) {
+        nextStudent.phone = extracted.phone.trim()
+        savedFields.push({ label: 'Phone', value: nextStudent.phone })
+      }
+
+      if (extracted.department && extracted.department.trim()) {
+        nextStudent.department = extracted.department.trim()
+        savedFields.push({ label: 'Department', value: nextStudent.department })
+      }
+
+      if (
+        typeof extracted.graduationYear === 'number' &&
+        extracted.graduationYear >= 2000 &&
+        extracted.graduationYear <= 2100
+      ) {
+        nextStudent.graduationYear = Math.round(extracted.graduationYear)
+        savedFields.push({ label: 'Graduation year', value: String(nextStudent.graduationYear) })
+      }
+
+      if (typeof extracted.cgpa === 'number' && extracted.cgpa >= 0 && extracted.cgpa <= 10) {
+        nextStudent.cgpa = extracted.cgpa
+        savedFields.push({ label: 'CGPA', value: nextStudent.cgpa.toFixed(2) })
+      }
+
+      if (typeof extracted.backlogs === 'number' && extracted.backlogs >= 0) {
+        nextStudent.backlogs = Math.round(extracted.backlogs)
+        savedFields.push({ label: 'Backlogs', value: String(nextStudent.backlogs) })
+      }
+
+      const existingSkillsLower = new Set(student.skills.map((skill) => skill.toLowerCase()))
+      const addedSkills: string[] = []
+      if (Array.isArray(extracted.skills) && extracted.skills.length > 0) {
+        const merged = [...student.skills]
+        for (const rawSkill of extracted.skills) {
+          const skill = rawSkill.trim()
+          if (!skill) continue
+          const key = skill.toLowerCase()
+          if (!existingSkillsLower.has(key)) {
+            existingSkillsLower.add(key)
+            merged.push(skill)
+            addedSkills.push(skill)
+          }
+        }
+        if (addedSkills.length > 0) {
+          nextStudent.skills = merged
+          savedFields.push({ label: 'Skills added', value: addedSkills.join(', ') })
+        }
+      }
+
+      const parsedStudent = studentFormSchema.safeParse({
+        fullName: nextStudent.fullName,
+        email: nextStudent.email,
+        studentId: nextStudent.studentId,
+        department: nextStudent.department,
+        graduationYear: nextStudent.graduationYear,
+        cgpa: nextStudent.cgpa,
+        backlogs: nextStudent.backlogs,
+        phone: nextStudent.phone,
+        skills: nextStudent.skills,
+        resumeId: nextStudent.resumeId,
+        placementStatus: nextStudent.placementStatus,
+      })
+      if (!parsedStudent.success) fail(parsedStudent)
+
+      setData((prev) => ({
+        ...prev,
+        documents: [newDoc, ...prev.documents],
+        students: prev.students.map((entry) => (entry.id === ownerId ? nextStudent : entry)),
+        users: prev.users.map((user) =>
+          user.id === nextStudent.userId
+            ? { ...user, name: nextStudent.fullName, email: nextStudent.email }
+            : user
+        ),
+      }))
+
+      if (session && session.userId === nextStudent.userId) {
+        const nextSession: Session = {
+          ...session,
+          name: nextStudent.fullName,
+          email: nextStudent.email,
+        }
+        setSession(nextSession)
+        try {
+          window.localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession))
+        } catch {
+          // Ignore storage quota errors.
+        }
+      }
+
+      return {
+        documentId: newDoc.id,
+        savedFields,
+        addedSkills,
+        warnings,
+      }
+    },
+    [data.students, data.users, session]
+  )
+
   const deleteDocument = useCallback((id: string) => {
     setData((prev) => ({
       ...prev,
@@ -654,6 +825,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       savePlacement,
       deletePlacement,
       saveDocument,
+      saveResumeWithScan,
       deleteDocument,
       saveAnnouncement,
       deleteAnnouncement,
@@ -682,6 +854,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       savePlacement,
       deletePlacement,
       saveDocument,
+      saveResumeWithScan,
       deleteDocument,
       saveAnnouncement,
       deleteAnnouncement,
