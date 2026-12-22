@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { GraduationCap, Mail, Phone, Save, UserRound } from 'lucide-react'
 import type { Student } from '@/types'
 import { useStore } from '@/lib/store'
@@ -14,6 +14,7 @@ import { Card, CardBody, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ResumeScanner } from '@/components/student/ResumeScanner'
 
 export function StudentProfileModule() {
   const { data, session } = useStore()
@@ -40,6 +41,29 @@ function ProfileEditor({ student }: { student: Student }) {
     department: student.department,
     skills: student.skills.join(', '),
   })
+
+  useEffect(() => {
+    setForm({
+      fullName: student.fullName,
+      email: student.email,
+      phone: student.phone,
+      cgpa: student.cgpa,
+      backlogs: student.backlogs,
+      graduationYear: student.graduationYear,
+      department: student.department,
+      skills: student.skills.join(', '),
+    })
+  }, [
+    student.updatedAt,
+    student.fullName,
+    student.email,
+    student.phone,
+    student.cgpa,
+    student.backlogs,
+    student.graduationYear,
+    student.department,
+    student.skills,
+  ])
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault()
@@ -71,6 +95,18 @@ function ProfileEditor({ student }: { student: Student }) {
   return (
     <div>
       <PageHeader title="My Profile" description="Keep your academic details and skills up to date for placement eligibility." />
+
+      <div className="mb-6">
+        <ResumeScanner
+          student={student}
+          compact
+          onSaved={(result) => {
+            if (result.savedFields.length > 0) {
+              setMessage(`Resume scanned and ${result.savedFields.length} field(s) auto-saved to your profile.`)
+            }
+          }}
+        />
+      </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">

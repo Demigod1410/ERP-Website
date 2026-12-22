@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from 'react'
-import { FileText, FolderOpen, Plus, Trash2, Upload } from 'lucide-react'
+import { FileText, FolderOpen, Loader2, Plus, Trash2, Upload } from 'lucide-react'
 import { useStore } from '@/lib/store'
 import { DOCUMENT_TYPES, labelize, selectOptions } from '@/lib/constants'
 import { formatDate } from '@/lib/utils'
@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Modal } from '@/components/ui/modal'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ResumeScanner } from '@/components/student/ResumeScanner'
 
 function formatSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
@@ -20,12 +21,14 @@ function formatSize(bytes: number) {
 }
 
 export function StudentDocumentsModule() {
-  const { data, session, saveDocument, deleteDocument } = useStore()
+  const { data, session, saveDocument, saveResumeWithScan, deleteDocument } = useStore()
   const student = data.students.find((entry) => entry.userId === session?.userId)
   const [open, setOpen] = useState(false)
   const [type, setType] = useState<(typeof DOCUMENT_TYPES)[number]>('resume')
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [fileName, setFileName] = useState('')
   const [fileSize, setFileSize] = useState(0)
+  const [scanning, setScanning] = useState(false)
   const [error, setError] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
@@ -40,30 +43,46 @@ export function StudentDocumentsModule() {
   const handleFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) return
+    setSelectedFile(file)
     setFileName(file.name)
     setFileSize(file.size)
   }
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault()
     setError('')
     try {
       if (!fileName) throw new Error('Choose a file to upload.')
-      saveDocument(
-        {
-          name: fileName.replace(/\.[^.]+$/, ''),
-          type,
-          size: fileSize,
-          url: `storage/uploads/${Date.now()}-${fileName}`,
-        },
-        student.id
-      )
+      const docInput = {
+        name: fileName.replace(/\.[^.]+$/, ''),
+        size: fileSize,
+        url: `storage/uploads/${Date.now()}-${fileName}`,
+      }
+
+      if (type === 'resume' && selectedFile) {
+        setScanning(true)
+        const formData = new FormData()
+        formData.append('file', selectedFile)
+        const response = await fetch('/api/resume/scan', { method: 'POST', body: formData })
+        const payload = await response.json()
+        if (response.ok && payload.parsed) {
+          saveResumeWithScan(docInput, payload.parsed, student.id)
+        } else {
+          saveDocument({ ...docInput, type }, student.id)
+        }
+      } else {
+        saveDocument({ ...docInput, type }, student.id)
+      }
+
       setOpen(false)
+      setSelectedFile(null)
       setFileName('')
       setFileSize(0)
       if (fileRef.current) fileRef.current.value = ''
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Unable to upload document.')
+    } finally {
+      setScanning(false)
     }
   }
 
@@ -76,8 +95,12 @@ export function StudentDocumentsModule() {
       <PageHeader
         title="My Documents"
         description={`${documents.length} documents uploaded · keep your resume and academic records current.`}
-        actions={<Button onClick={() => { setOpen(true); setError(''); setFileName(''); setFileSize(0) }}><Plus className="h-4 w-4" /> Upload document</Button>}
+        actions={<Button onClick={() => { setOpen(true); setError(''); setSelectedFile(null); setFileName(''); setFileSize(0) }}><Plus className="h-4 w-4" /> Upload document</Button>}
       />
+
+      <div className="mb-6">
+        <ResumeScanner student={student} />
+      </div>
 
       {!student.resumeId && (
         <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
@@ -124,11 +147,14 @@ export function StudentDocumentsModule() {
         open={open}
         onClose={() => setOpen(false)}
         title="Upload a document"
-        description="This demo stores document metadata only; no file leaves your browser."
+        description="Resumes are automatically scanned to extract and auto-save profile details."
         footer={
           <>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button type="submit" form="student-document-form"><Upload className="h-4 w-4" /> Save document</Button>
+            <Button variant="outline" onClick={() => setOpen(false)} disabled={scanning}>Cancel</Button>
+            <Button type="submit" form="student-document-form" disabled={scanning}>
+              {scanning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+              {scanning ? 'Scanning…' : 'Save document'}
+            </Button>
           </>
         }
       >
@@ -146,7 +172,9 @@ export function StudentDocumentsModule() {
             {fileName && <p className="mt-2 text-xs text-slate-500">Selected: {fileName} ({formatSize(fileSize)})</p>}
           </div>
           {type === 'resume' && (
-            <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">Uploading a resume sets it as your primary resume for future applications.</p>
+            <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">
+              Uploading a resume sets it as your primary resume, scans it for details (name, email, phone, department, graduation year, CGPA, backlogs, skills), and auto-saves them to your profile.
+            </p>
           )}
         </form>
       </Modal>
