@@ -174,7 +174,7 @@ export function InterviewsModule() {
             <Card key={interview.id} className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-md bg-slate-100 text-indigo-700">
                     <Mic2 className="h-5 w-5" />
                   </span>
                   <div>
@@ -183,8 +183,8 @@ export function InterviewsModule() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => openEdit(interview)} className="rounded-lg p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit interview"><Pencil className="h-4 w-4" /></button>
-                  <button onClick={() => handleDelete(interview)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete interview"><Trash2 className="h-4 w-4" /></button>
+                  <button onClick={() => openEdit(interview)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit interview"><Pencil className="h-4 w-4" /></button>
+                  <button onClick={() => handleDelete(interview)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete interview"><Trash2 className="h-4 w-4" /></button>
                 </div>
               </div>
 
@@ -205,7 +205,7 @@ export function InterviewsModule() {
                 )}
               </div>
 
-              {interview.instructions && <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">{interview.instructions}</p>}
+              {interview.instructions && <p className="mt-3 rounded-md bg-slate-50 p-3 text-xs leading-5 text-slate-600">{interview.instructions}</p>}
             </Card>
           ))}
         </div>
@@ -225,7 +225,7 @@ export function InterviewsModule() {
         }
       >
         <form id="interview-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Select label="Student" required value={form.studentId} onChange={(event) => setForm({ ...form, studentId: event.target.value })} options={data.students.map((student) => ({ value: student.id, label: `${student.fullName} · ${student.studentId}` }))} />
             <Select label="Company" required value={form.companyId} onChange={(event) => setForm({ ...form, companyId: event.target.value })} options={data.companies.map((company) => ({ value: company.id, label: company.name }))} />
