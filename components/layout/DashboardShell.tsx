@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Bell, GraduationCap, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
+import { Bell, Compass, GraduationCap, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
 import { cn, initials } from '@/lib/utils'
 
 export interface ShellNavItem {
@@ -22,6 +22,7 @@ export function DashboardShell({
   institution,
   notificationCount,
   onNotifications,
+  onStartTour,
   onLogout,
   children,
 }: {
@@ -34,6 +35,7 @@ export function DashboardShell({
   institution: string
   notificationCount: number
   onNotifications?: () => void
+  onStartTour?: () => void
   onLogout: () => void
   children: React.ReactNode
 }) {
@@ -72,7 +74,11 @@ export function DashboardShell({
         </button>
       </div>
 
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4" aria-label="Portal sections">
+      <nav
+        className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4"
+        aria-label="Portal sections"
+        data-tour="nav-container"
+      >
         {navItems.map((item) => {
           const Icon = item.icon
           const isActive = item.id === active
@@ -85,6 +91,7 @@ export function DashboardShell({
                 setMobileOpen(false)
               }}
               aria-current={isActive ? 'page' : undefined}
+              data-tour={`nav-${item.id}`}
               className={cn(
                 'flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                 isActive
@@ -149,6 +156,7 @@ export function DashboardShell({
               className="flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink lg:hidden"
               aria-label="Open navigation"
               aria-expanded={mobileOpen}
+              data-tour="mobile-nav-toggle"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -164,19 +172,32 @@ export function DashboardShell({
               {isAdmin ? <ShieldCheck className="h-3.5 w-3.5" /> : <GraduationCap className="h-3.5 w-3.5" />}
               {isAdmin ? 'Administrator' : 'Student'}
             </span>
-            <button
-              type="button"
-              onClick={onNotifications}
-              className="relative flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink"
-              aria-label={`Notifications${notificationCount > 0 ? `, ${notificationCount} unread` : ''}`}
-            >
-              <Bell className="h-5 w-5" />
-              {notificationCount > 0 && (
-                <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 font-mono text-[9px] font-semibold text-white">
-                  {notificationCount > 9 ? '9+' : notificationCount}
-                </span>
+            <div className="flex items-center gap-1" data-tour="header-actions">
+              {onStartTour && (
+                <button
+                  type="button"
+                  onClick={onStartTour}
+                  className="flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink"
+                  aria-label="Replay portal tour"
+                  title="Replay portal tour"
+                >
+                  <Compass className="h-5 w-5" />
+                </button>
               )}
-            </button>
+              <button
+                type="button"
+                onClick={onNotifications}
+                className="relative flex h-11 w-11 items-center justify-center rounded-md text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink"
+                aria-label={`Notifications${notificationCount > 0 ? `, ${notificationCount} unread` : ''}`}
+              >
+                <Bell className="h-5 w-5" />
+                {notificationCount > 0 && (
+                  <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 font-mono text-[9px] font-semibold text-white">
+                    {notificationCount > 9 ? '9+' : notificationCount}
+                  </span>
+                )}
+              </button>
+            </div>
             <Link
               href="/"
               className="hidden min-h-11 items-center rounded-md px-3 text-xs font-semibold text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-ink sm:inline-flex"
