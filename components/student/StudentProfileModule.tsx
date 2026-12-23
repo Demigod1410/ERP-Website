@@ -116,8 +116,8 @@ function ProfileEditor({ student }: { student: Student }) {
           </CardHeader>
           <CardBody>
             <form onSubmit={submit} className="space-y-4">
-              {message && <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{message}</div>}
-              {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+              {message && <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{message}</div>}
+              {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input label="Full name" required value={form.fullName} onChange={(event) => setForm({ ...form, fullName: event.target.value })} />
                 <Input label="College email" type="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
@@ -160,15 +160,15 @@ function ProfileEditor({ student }: { student: Student }) {
               <div className="flex items-center gap-2 text-xs text-slate-600"><Mail className="h-4 w-4 text-slate-400" /> {student.email}</div>
               <div className="flex items-center gap-2 text-xs text-slate-600"><Phone className="h-4 w-4 text-slate-400" /> {student.phone || 'No phone added'}</div>
               <div className="flex items-center gap-2 text-xs text-slate-600"><GraduationCap className="h-4 w-4 text-slate-400" /> {student.department} · {student.graduationYear}</div>
-              <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
                 <span className="text-xs text-slate-500">Placement status</span>
                 <StatusBadge status={student.placementStatus} />
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
                 <span className="text-xs text-slate-500">Resume</span>
                 <Badge variant={student.resumeId ? 'success' : 'warning'}>{student.resumeId ? 'Uploaded' : 'Missing'}</Badge>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
                 <span className="text-xs text-slate-500">Profile updated</span>
                 <span className="text-xs text-slate-600">{formatDate(student.updatedAt)}</span>
               </div>
@@ -200,7 +200,7 @@ function ProfileEditor({ student }: { student: Student }) {
                 <p className="text-sm text-slate-500">No documents uploaded yet.</p>
               ) : (
                 documents.slice(0, 4).map((document) => (
-                  <div key={document.id} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                  <div key={document.id} className="flex items-center gap-2 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
                     <UserRound className="h-3.5 w-3.5 text-slate-400" /> {document.name}
                   </div>
                 ))
