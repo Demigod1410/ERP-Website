@@ -119,7 +119,7 @@ export function CompaniesModule() {
               <Card key={company.id} className="flex flex-col">
                 <div className="flex items-start justify-between gap-3 p-5">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-md border border-rule bg-slate-100 text-sm font-bold text-ink">
                       {company.name.slice(0, 2).toUpperCase()}
                     </span>
                     <div>
@@ -128,10 +128,10 @@ export function CompaniesModule() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <button onClick={() => openEdit(company)} className="rounded-lg p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit company">
+                    <button onClick={() => openEdit(company)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit company">
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => handleDelete(company)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete company">
+                    <button onClick={() => handleDelete(company)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete company">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -175,7 +175,7 @@ export function CompaniesModule() {
         }
       >
         <form id="company-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label="Company name" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />
             <Input label="Industry" required value={form.industry} onChange={(event) => setForm({ ...form, industry: event.target.value })} placeholder="Information Technology" />

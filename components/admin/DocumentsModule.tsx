@@ -129,7 +129,7 @@ export function DocumentsModule() {
                   <tr key={document.id} className="hover:bg-slate-50/60">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-100 text-indigo-700">
                           <FileText className="h-4 w-4" />
                         </span>
                         <div>
@@ -143,7 +143,7 @@ export function DocumentsModule() {
                     <td className="px-5 py-3 text-xs text-slate-500">{formatSize(document.size)}</td>
                     <td className="px-5 py-3 text-xs text-slate-500">{formatDate(document.uploadDate)}</td>
                     <td className="px-5 py-3 text-right">
-                      <button onClick={() => handleDelete(document.id, document.name)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete document">
+                      <button onClick={() => handleDelete(document.id, document.name)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete document">
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </td>
@@ -168,7 +168,7 @@ export function DocumentsModule() {
         }
       >
         <form id="document-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <Select label="Student" required value={ownerId} onChange={(event) => setOwnerId(event.target.value)} options={data.students.map((student) => ({ value: student.id, label: `${student.fullName} · ${student.studentId}` }))} />
           <Select label="Document type" value={documentType} onChange={(event) => setDocumentType(event.target.value as (typeof DOCUMENT_TYPES)[number])} options={selectOptions(DOCUMENT_TYPES)} />
           <div>
@@ -177,7 +177,7 @@ export function DocumentsModule() {
               ref={fileRef}
               type="file"
               onChange={handleFile}
-              className="block w-full cursor-pointer rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-sm text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:bg-slate-100"
+              className="block w-full cursor-pointer rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-sm text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-[var(--house)] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:bg-slate-100"
             />
             {fileName && <p className="mt-2 text-xs text-slate-500">Selected: {fileName} ({formatSize(fileSize)})</p>}
           </div>
