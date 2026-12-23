@@ -60,15 +60,15 @@ export function SettingsModule() {
           </CardHeader>
           <CardBody>
             <form onSubmit={submit} className="space-y-4">
-              {message && <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{message}</div>}
-              {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+              {message && <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{message}</div>}
+              {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input label="Institution name" required value={form.institutionName} onChange={(event) => setForm({ ...form, institutionName: event.target.value })} />
                 <Input label="Placement email" type="email" required value={form.placementEmail} onChange={(event) => setForm({ ...form, placementEmail: event.target.value })} />
                 <Input label="Academic year" required value={form.academicYear} onChange={(event) => setForm({ ...form, academicYear: event.target.value })} placeholder="2026–27" />
                 <Input label="Minimum eligible CGPA" type="number" step="0.1" min={0} max={10} value={form.minimumCgpa} onChange={(event) => setForm({ ...form, minimumCgpa: Number(event.target.value) })} />
               </div>
-              <label className="flex items-center gap-3 rounded-lg border border-slate-200 px-4 py-3">
+              <label className="flex items-center gap-3 rounded-md border border-slate-200 px-4 py-3">
                 <input
                   type="checkbox"
                   checked={form.allowMultipleOffers}
@@ -95,7 +95,7 @@ export function SettingsModule() {
             </CardHeader>
             <CardBody className="space-y-3 text-sm">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-600 text-sm font-semibold text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--house)] text-sm font-semibold text-white">
                   {(admin?.name || 'A').slice(0, 2).toUpperCase()}
                 </span>
                 <div>
@@ -103,11 +103,11 @@ export function SettingsModule() {
                   <p className="text-xs text-slate-500">{admin?.email}</p>
                 </div>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
                 <span className="text-xs text-slate-500">Role</span>
                 <Badge variant="primary"><ShieldCheck className="mr-1 h-3 w-3" /> Admin</Badge>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2">
+              <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
                 <span className="text-xs text-slate-500">Account status</span>
                 <Badge variant="success">Active</Badge>
               </div>
@@ -122,7 +122,7 @@ export function SettingsModule() {
             <CardBody>
               <div className="grid grid-cols-2 gap-2">
                 {counts.map(([label, count]) => (
-                  <div key={label} className="rounded-lg bg-slate-50 px-3 py-2">
+                  <div key={label} className="rounded-md bg-slate-50 px-3 py-2">
                     <p className="text-[11px] uppercase tracking-wide text-slate-500">{label}</p>
                     <p className="text-sm font-semibold text-slate-900">{count}</p>
                   </div>
