@@ -29,11 +29,14 @@ import { DocumentsModule } from '@/components/admin/DocumentsModule'
 import { AnnouncementsModule } from '@/components/admin/AnnouncementsModule'
 import { ReportsModule } from '@/components/admin/ReportsModule'
 import { SettingsModule } from '@/components/admin/SettingsModule'
+import { OnboardingTour } from '@/components/onboarding/OnboardingTour'
+import { adminTourSteps } from '@/lib/onboarding'
 
 export function AdminPortal() {
   const { data, session, logout } = useStore()
   const router = useRouter()
   const [active, setActive] = useState('dashboard')
+  const [tourSignal, setTourSignal] = useState(0)
 
   const pendingApplications = data.applications.filter((application) =>
     ['applied', 'under-review', 'on-hold'].includes(application.status)
@@ -90,19 +93,28 @@ export function AdminPortal() {
   }
 
   return (
-    <DashboardShell
-      portal="admin"
-      navItems={navItems}
-      active={active}
-      onNavigate={setActive}
-      sessionName={session?.name || 'Administrator'}
-      sessionEmail={session?.email || ''}
-      institution={data.settings.institutionName}
-      notificationCount={unread}
-      onNotifications={() => setActive('dashboard')}
-      onLogout={handleLogout}
-    >
-      {renderModule()}
-    </DashboardShell>
+    <>
+      <DashboardShell
+        portal="admin"
+        navItems={navItems}
+        active={active}
+        onNavigate={setActive}
+        sessionName={session?.name || 'Administrator'}
+        sessionEmail={session?.email || ''}
+        institution={data.settings.institutionName}
+        notificationCount={unread}
+        onNotifications={() => setActive('dashboard')}
+        onStartTour={() => setTourSignal((value) => value + 1)}
+        onLogout={handleLogout}
+      >
+        {renderModule()}
+      </DashboardShell>
+      <OnboardingTour
+        portal="admin"
+        userId={session?.userId}
+        steps={adminTourSteps}
+        startSignal={tourSignal}
+      />
+    </>
   )
 }

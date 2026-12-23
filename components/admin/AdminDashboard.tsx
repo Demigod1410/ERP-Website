@@ -52,7 +52,7 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
 
   return (
     <div className="space-y-6">
-      <div className="rounded-md border border-ink bg-ink p-6 text-white">
+      <div className="rounded-md border border-ink bg-ink p-6 text-white" data-tour="admin-hero">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
@@ -74,7 +74,7 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6" data-tour="admin-stats">
         <StatCard label="Registered students" value={data.students.length} icon={<Users className="h-4 w-4" />} hint="Across all departments" />
         <StatCard label="Partner companies" value={data.companies.length} icon={<Building2 className="h-4 w-4" />} tone="sky" hint="Recruiter directory" />
         <StatCard label="Open drives" value={openDrives} icon={<Briefcase className="h-4 w-4" />} tone="violet" hint={`${data.drives.length} total drives`} />
@@ -84,12 +84,13 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
-          <CardHeader className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="font-display text-lg font-semibold leading-tight text-ink">Recent applications</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Latest student applications across all drives</p>
-            </div>
+        <div className="xl:col-span-2" data-tour="admin-recent">
+          <Card className="h-full">
+            <CardHeader className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-lg font-semibold leading-tight text-ink">Recent applications</h2>
+                <p className="mt-0.5 text-xs text-slate-500">Latest student applications across all drives</p>
+              </div>
             <button
               onClick={() => onNavigate('applications')}
               className="inline-flex min-h-11 items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--house)] hover:text-[var(--house-strong)]"
@@ -133,8 +134,9 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                 </table>
               </div>
             )}
-          </CardBody>
-        </Card>
+            </CardBody>
+          </Card>
+        </div>
 
         <Card>
           <CardHeader>
