@@ -15,22 +15,27 @@ export function StatCard({
   tone?: 'indigo' | 'emerald' | 'amber' | 'sky' | 'rose' | 'violet'
 }) {
   const tones = {
-    indigo: 'bg-indigo-50 text-indigo-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    amber: 'bg-amber-50 text-amber-600',
-    sky: 'bg-sky-50 text-sky-600',
-    rose: 'bg-rose-50 text-rose-600',
-    violet: 'bg-violet-50 text-violet-600',
+    indigo: 'bg-[var(--house)]',
+    emerald: 'bg-pine',
+    amber: 'bg-saffron',
+    sky: 'bg-steel-500',
+    rose: 'bg-mauve-500',
+    violet: 'bg-plum-500',
   }
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-md border border-rule bg-surface p-5">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
-          {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500">
+            <span className={cn('h-1.5 w-1.5 shrink-0 rounded-[1px]', tones[tone])} aria-hidden="true" />
+            {label}
+          </p>
+          <p className="mt-2 font-display text-3xl font-semibold leading-none tracking-tight text-ink tabular-nums">
+            {value}
+          </p>
+          {hint && <p className="mt-2 text-xs leading-4 text-slate-500">{hint}</p>}
         </div>
-        <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-lg', tones[tone])}>
+        <div className="shrink-0 text-slate-400" aria-hidden="true">
           {icon}
         </div>
       </div>
