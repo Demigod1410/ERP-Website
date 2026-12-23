@@ -65,7 +65,7 @@ export function StudentNotificationsModule() {
             return (
               <Card key={notification.id} className={`p-5 ${notification.read ? '' : 'border-emerald-200 bg-emerald-50/30'}`}>
                 <div className="flex items-start gap-3">
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${notification.read ? 'bg-slate-100 text-slate-500' : 'bg-emerald-50 text-emerald-600'}`}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${notification.read ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 text-emerald-700'}`}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">

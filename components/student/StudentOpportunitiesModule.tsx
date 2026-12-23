@@ -79,7 +79,7 @@ export function StudentOpportunitiesModule() {
       </Card>
 
       {feedback && (
-        <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{feedback}</div>
+        <div className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{feedback}</div>
       )}
 
       {drives.length === 0 ? (
@@ -98,7 +98,7 @@ export function StudentOpportunitiesModule() {
               <Card key={drive.id} className="flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold text-emerald-700">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-sm font-bold text-emerald-700">
                       {company?.name.slice(0, 2).toUpperCase() || 'CO'}
                     </span>
                     <div>
@@ -174,7 +174,7 @@ export function StudentOpportunitiesModule() {
                 ['Max backlogs', String(selected.maxBacklogs)],
                 ['Drive date', formatDate(selected.driveDate)],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-lg bg-slate-50 p-3">
+                <div key={label} className="rounded-md bg-slate-50 p-3">
                   <p className="text-xs text-slate-500">{label}</p>
                   <p className="mt-1 text-sm font-semibold text-slate-900">{value}</p>
                 </div>
@@ -182,13 +182,13 @@ export function StudentOpportunitiesModule() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 p-4 text-sm">
+              <div className="rounded-md border border-slate-200 p-4 text-sm">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Timeline</p>
                 <p className="mt-2 text-slate-700">Applications: {formatDate(selected.applicationOpeningDate)} – {formatDate(selected.applicationClosingDate)}</p>
                 <p className="mt-1 text-slate-700">Drive date: {formatDate(selected.driveDate)}</p>
                 <p className="mt-1 text-slate-700">Location: {selected.location}</p>
               </div>
-              <div className="rounded-lg border border-slate-200 p-4 text-sm">
+              <div className="rounded-md border border-slate-200 p-4 text-sm">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Eligibility</p>
                 <p className="mt-2 text-slate-700">Departments: {selected.eligibleDepartments.join(', ') || 'All'}</p>
                 <p className="mt-1 text-slate-700">Years: {selected.eligibleGraduationYears.join(', ') || 'Any'}</p>
@@ -202,7 +202,7 @@ export function StudentOpportunitiesModule() {
             </div>
 
             {student && (
-              <div className={`rounded-lg border p-4 ${getEligibility(student, selected).eligible ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`}>
+              <div className={`rounded-md border p-4 ${getEligibility(student, selected).eligible ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'}`}>
                 <p className={`text-sm font-semibold ${getEligibility(student, selected).eligible ? 'text-emerald-800' : 'text-amber-800'}`}>
                   {getEligibility(student, selected).eligible ? 'You meet the eligibility criteria' : 'You are not eligible for this drive'}
                 </p>
@@ -215,7 +215,7 @@ export function StudentOpportunitiesModule() {
             )}
 
             {myApplications.some((application) => application.driveId === selected.id) && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+              <div className="rounded-md border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
                 You have already applied to this drive.
               </div>
             )}
