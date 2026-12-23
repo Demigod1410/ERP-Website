@@ -103,7 +103,7 @@ export function StudentDocumentsModule() {
       </div>
 
       {!student.resumeId && (
-        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           You have not uploaded a resume yet. A resume is required by most placement drives.
         </div>
       )}
@@ -121,7 +121,7 @@ export function StudentDocumentsModule() {
             <Card key={document.id} className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-md bg-slate-100 text-emerald-700">
                     <FileText className="h-5 w-5" />
                   </span>
                   <div>
@@ -129,7 +129,7 @@ export function StudentDocumentsModule() {
                     <p className="text-xs text-slate-500">{formatSize(document.size)} · {formatDate(document.uploadDate)}</p>
                   </div>
                 </div>
-                <button onClick={() => handleDelete(document.id, document.name)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete document">
+                <button onClick={() => handleDelete(document.id, document.name)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete document">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
@@ -159,7 +159,7 @@ export function StudentDocumentsModule() {
         }
       >
         <form id="student-document-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <Select label="Document type" value={type} onChange={(event) => setType(event.target.value as (typeof DOCUMENT_TYPES)[number])} options={selectOptions(DOCUMENT_TYPES)} />
           <div>
             <label className="mb-1.5 block text-sm font-medium text-slate-700">Choose file</label>
@@ -167,12 +167,12 @@ export function StudentDocumentsModule() {
               ref={fileRef}
               type="file"
               onChange={handleFile}
-              className="block w-full cursor-pointer rounded-lg border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-sm text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:bg-slate-100"
+              className="block w-full cursor-pointer rounded-md border border-dashed border-slate-300 bg-slate-50 px-3 py-6 text-sm text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-emerald-600 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:bg-slate-100"
             />
             {fileName && <p className="mt-2 text-xs text-slate-500">Selected: {fileName} ({formatSize(fileSize)})</p>}
           </div>
           {type === 'resume' && (
-            <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">
+            <p className="rounded-md bg-emerald-50 p-3 text-xs text-emerald-800">
               Uploading a resume sets it as your primary resume, scans it for details (name, email, phone, department, graduation year, CGPA, backlogs, skills), and auto-saves them to your profile.
             </p>
           )}

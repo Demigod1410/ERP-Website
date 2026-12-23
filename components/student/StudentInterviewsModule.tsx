@@ -63,7 +63,7 @@ export function StudentInterviewsModule() {
               <Card key={interview.id} className="p-5">
                 <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
                   <div className="flex items-start gap-3">
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isUpcoming ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
+                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${isUpcoming ? 'bg-slate-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
                       <Mic2 className="h-5 w-5" />
                     </span>
                     <div>
@@ -86,14 +86,14 @@ export function StudentInterviewsModule() {
                       href={interview.meetingLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
                     >
                       <Video className="h-4 w-4" /> Join interview
                     </a>
                   )}
                 </div>
                 {interview.instructions && (
-                  <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">{interview.instructions}</p>
+                  <p className="mt-3 rounded-md bg-slate-50 p-3 text-xs leading-5 text-slate-600">{interview.instructions}</p>
                 )}
               </Card>
             )
