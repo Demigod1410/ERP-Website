@@ -23,7 +23,7 @@ export function ProtectedRoute({ role, children }: { role: 'admin' | 'student'; 
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-3 text-slate-500">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white">
+          <div className="flex h-12 w-12 items-center justify-center rounded-md bg-oxblood text-white">
             <GraduationCap className="h-6 w-6" />
           </div>
           <p className="text-sm">Checking your access…</p>
