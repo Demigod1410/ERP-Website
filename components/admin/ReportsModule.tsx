@@ -91,8 +91,8 @@ export function ReportsModule() {
                   <span className="text-slate-600">{row.department}</span>
                   <span className="font-semibold text-slate-900">{row.placed}/{row.total} · {row.rate}%</span>
                 </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-indigo-500" style={{ width: `${row.rate}%` }} />
+                <div className="h-2.5 overflow-hidden bg-slate-100">
+                  <div className="h-full bg-[var(--house)]" style={{ width: `${row.rate}%` }} />
                 </div>
               </div>
             ))}
@@ -112,8 +112,8 @@ export function ReportsModule() {
                 <div key={status} className="flex items-center justify-between gap-3">
                   <StatusBadge status={status} />
                   <div className="flex flex-1 items-center gap-3">
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                      <div className="h-full rounded-full bg-slate-700" style={{ width: `${percent(count, data.applications.length)}%` }} />
+                    <div className="h-2 flex-1 overflow-hidden bg-slate-100">
+                      <div className="h-full bg-slate-700" style={{ width: `${percent(count, data.applications.length)}%` }} />
                     </div>
                     <span className="w-8 text-right text-xs font-semibold text-slate-900">{count}</span>
                   </div>

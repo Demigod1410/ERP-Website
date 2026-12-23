@@ -154,17 +154,17 @@ export function PlacementsModule() {
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Offers published</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{selectedPlacements.length}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{selectedPlacements.length}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Highest package</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{highest ? formatCurrency(highest) : '—'}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{highest ? formatCurrency(highest) : '—'}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Average package</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{average ? formatCurrency(average) : '—'}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{average ? formatCurrency(average) : '—'}</p>
         </div>
       </div>
 
@@ -216,8 +216,8 @@ export function PlacementsModule() {
                     <td className="px-5 py-3"><StatusBadge status={placement.status} /></td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-1">
-                        <button onClick={() => openEdit(placement)} className="rounded-lg p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit placement"><Pencil className="h-4 w-4" /></button>
-                        <button onClick={() => handleDelete(placement)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete placement"><Trash2 className="h-4 w-4" /></button>
+                        <button onClick={() => openEdit(placement)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600" title="Edit placement"><Pencil className="h-4 w-4" /></button>
+                        <button onClick={() => handleDelete(placement)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete placement"><Trash2 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -242,7 +242,7 @@ export function PlacementsModule() {
         }
       >
         <form id="placement-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Select label="Student" required value={form.studentId} onChange={(event) => setForm({ ...form, studentId: event.target.value })} options={data.students.map((student) => ({ value: student.id, label: `${student.fullName} · ${student.studentId}` }))} />
             <Select label="Company" required value={form.companyId} onChange={(event) => setForm({ ...form, companyId: event.target.value })} options={data.companies.map((company) => ({ value: company.id, label: company.name }))} />
@@ -257,7 +257,7 @@ export function PlacementsModule() {
               { value: 'rejected', label: 'Rejected' },
             ]} />
           </div>
-          <div className="flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+          <div className="flex items-start gap-2 rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
             <Award className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
             Selected placements are included in reports and the placement percentage calculation.
           </div>
