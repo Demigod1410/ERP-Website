@@ -62,17 +62,17 @@ export function StudentApplicationsModule({ onNavigate }: { onNavigate: (id: str
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Active applications</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{activeCount}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{activeCount}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Selected</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{selectedCount}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{selectedCount}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-md border border-slate-200 bg-white p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500">Total submitted</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{data.applications.filter((application) => application.studentId === student.id).length}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink">{data.applications.filter((application) => application.studentId === student.id).length}</p>
         </div>
       </div>
 
@@ -117,7 +117,7 @@ export function StudentApplicationsModule({ onNavigate }: { onNavigate: (id: str
                     <p className="mt-1 text-xs text-slate-500">{drive?.role || 'Role'} · {drive?.location || 'Location'}</p>
                     <p className="mt-1 text-xs text-slate-400">Applied {formatDate(application.appliedDate)} · Last updated {formatDate(application.lastUpdated)}</p>
                     {application.adminRemarks && (
-                      <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">{application.adminRemarks}</p>
+                      <p className="mt-2 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">{application.adminRemarks}</p>
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
@@ -147,20 +147,20 @@ export function StudentApplicationsModule({ onNavigate }: { onNavigate: (id: str
         {selected && (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Status</p>
                 <div className="mt-1"><StatusBadge status={selected.status} /></div>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Applied on</p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">{formatDate(selected.appliedDate)}</p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Last updated</p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">{formatDate(selected.lastUpdated)}</p>
               </div>
             </div>
-            <div className="rounded-lg border border-slate-200 p-4 text-sm">
+            <div className="rounded-md border border-slate-200 p-4 text-sm">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Drive</p>
               <p className="mt-2 font-medium text-slate-900">{data.drives.find((drive) => drive.id === selected.driveId)?.title}</p>
               <p className="mt-1 text-slate-600">{data.drives.find((drive) => drive.id === selected.driveId)?.role}</p>
