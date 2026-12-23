@@ -70,7 +70,7 @@ export function StudentDashboard({ onNavigate }: { onNavigate: (id: string) => v
 
   return (
     <div className="space-y-6">
-      <div className="rounded-md border border-ink bg-ink p-6 text-white">
+      <div className="rounded-md border border-ink bg-ink p-6 text-white" data-tour="student-hero">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="flex items-start gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[var(--house)] text-white">
@@ -105,7 +105,7 @@ export function StudentDashboard({ onNavigate }: { onNavigate: (id: string) => v
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-tour="student-stats">
         <StatCard label="Eligible opportunities" value={eligibleDrives.length} icon={<Briefcase className="h-4 w-4" />} tone="emerald" hint={`${data.drives.filter((drive) => isDriveOpen(drive)).length} drives currently open`} />
         <StatCard label="Applications submitted" value={myApplications.length} icon={<ClipboardList className="h-4 w-4" />} tone="sky" hint={`${shortlisted.length} in active rounds`} />
         <StatCard label="Shortlisted" value={shortlisted.length} icon={<Sparkles className="h-4 w-4" />} tone="violet" hint="Across all applications" />
@@ -125,12 +125,13 @@ export function StudentDashboard({ onNavigate }: { onNavigate: (id: string) => v
       )}
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
-          <CardHeader className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="font-display text-lg font-semibold leading-tight text-ink">Recommended for you</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Open drives that match your eligibility</p>
-            </div>
+        <div className="xl:col-span-2" data-tour="student-recommended">
+          <Card className="h-full">
+            <CardHeader className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-lg font-semibold leading-tight text-ink">Recommended for you</h2>
+                <p className="mt-0.5 text-xs text-slate-500">Open drives that match your eligibility</p>
+              </div>
             <button
               onClick={() => onNavigate('opportunities')}
               className="inline-flex min-h-11 items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--house)] hover:text-[var(--house-strong)]"
@@ -163,8 +164,9 @@ export function StudentDashboard({ onNavigate }: { onNavigate: (id: string) => v
                 )
               })
             )}
-          </CardBody>
-        </Card>
+            </CardBody>
+          </Card>
+        </div>
 
         <Card>
           <CardHeader className="flex items-center justify-between">

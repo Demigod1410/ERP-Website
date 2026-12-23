@@ -20,11 +20,14 @@ import { StudentApplicationsModule } from '@/components/student/StudentApplicati
 import { StudentInterviewsModule } from '@/components/student/StudentInterviewsModule'
 import { StudentDocumentsModule } from '@/components/student/StudentDocumentsModule'
 import { StudentNotificationsModule } from '@/components/student/StudentNotificationsModule'
+import { OnboardingTour } from '@/components/onboarding/OnboardingTour'
+import { studentTourSteps } from '@/lib/onboarding'
 
 export function StudentPortal() {
   const { data, session, logout } = useStore()
   const router = useRouter()
   const [active, setActive] = useState('dashboard')
+  const [tourSignal, setTourSignal] = useState(0)
 
   const unread = data.notifications.filter(
     (notification) => notification.userId === session?.userId && !notification.read
@@ -65,19 +68,28 @@ export function StudentPortal() {
   }
 
   return (
-    <DashboardShell
-      portal="student"
-      navItems={navItems}
-      active={active}
-      onNavigate={setActive}
-      sessionName={session?.name || 'Student'}
-      sessionEmail={session?.email || ''}
-      institution={data.settings.institutionName}
-      notificationCount={unread}
-      onNotifications={() => setActive('notifications')}
-      onLogout={handleLogout}
-    >
-      {renderModule()}
-    </DashboardShell>
+    <>
+      <DashboardShell
+        portal="student"
+        navItems={navItems}
+        active={active}
+        onNavigate={setActive}
+        sessionName={session?.name || 'Student'}
+        sessionEmail={session?.email || ''}
+        institution={data.settings.institutionName}
+        notificationCount={unread}
+        onNotifications={() => setActive('notifications')}
+        onStartTour={() => setTourSignal((value) => value + 1)}
+        onLogout={handleLogout}
+      >
+        {renderModule()}
+      </DashboardShell>
+      <OnboardingTour
+        portal="student"
+        userId={session?.userId}
+        steps={studentTourSteps}
+        startSignal={tourSignal}
+      />
+    </>
   )
 }
