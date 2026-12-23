@@ -131,10 +131,10 @@ export function ResumeScanner({
   }
 
   return (
-    <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-5">
+    <div className="rounded-md border border-emerald-200/80 bg-emerald-50/40 p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-white">
             <FileScan className="h-5 w-5" />
           </span>
           <div>
@@ -191,7 +191,7 @@ export function ResumeScanner({
             inputRef.current?.click()
           }
         }}
-        className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 text-center transition ${
+        className={`mt-4 flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-dashed px-4 text-center transition ${
           compact ? 'py-5' : 'py-7'
         } ${
           dragging
@@ -221,14 +221,14 @@ export function ResumeScanner({
       </div>
 
       {error && (
-        <div className="mt-3 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+        <div className="mt-3 flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {outcome && (
-        <div className="mt-4 rounded-lg border border-emerald-200 bg-white p-4">
+        <div className="mt-4 rounded-md border border-emerald-200 bg-white p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
