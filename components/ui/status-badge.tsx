@@ -1,42 +1,49 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
 
+const positive = 'border-emerald-200 bg-emerald-50 text-emerald-700'
+const positiveSolid = 'border-emerald-600 bg-emerald-600 text-white'
+const active = 'border-amber-300 bg-amber-50 text-amber-800'
+const negative = 'border-red-200 bg-red-50 text-red-700'
+const negativeSolid = 'border-red-600 bg-red-600 text-white'
+const neutral = 'border-slate-200 bg-slate-100 text-slate-600'
+
 const statusClasses: Record<string, string> = {
-  applied: 'bg-sky-50 text-sky-700',
-  'under-review': 'bg-purple-50 text-purple-700',
-  shortlisted: 'bg-emerald-50 text-emerald-700',
-  'aptitude-test': 'bg-amber-50 text-amber-700',
-  'technical-interview': 'bg-blue-50 text-blue-700',
-  'hr-interview': 'bg-cyan-50 text-cyan-700',
-  selected: 'bg-emerald-600 text-white',
-  rejected: 'bg-red-600 text-white',
-  'on-hold': 'bg-amber-100 text-amber-800',
-  withdrawn: 'bg-slate-200 text-slate-600',
-  pending: 'bg-amber-50 text-amber-700',
-  pass: 'bg-emerald-50 text-emerald-700',
-  fail: 'bg-red-50 text-red-700',
-  'not-conducted': 'bg-slate-100 text-slate-500',
-  open: 'bg-emerald-50 text-emerald-700',
-  draft: 'bg-slate-100 text-slate-600',
-  'applications-closed': 'bg-amber-50 text-amber-700',
-  'in-progress': 'bg-blue-50 text-blue-700',
-  completed: 'bg-indigo-50 text-indigo-700',
-  cancelled: 'bg-red-50 text-red-700',
-  placed: 'bg-emerald-600 text-white',
-  placed_multiple: 'bg-indigo-600 text-white',
-  not_placed: 'bg-slate-100 text-slate-600',
-  'full-time': 'bg-indigo-50 text-indigo-700',
-  internship: 'bg-sky-50 text-sky-700',
-  online: 'bg-sky-50 text-sky-700',
-  offline: 'bg-slate-100 text-slate-700',
+  applied: active,
+  'under-review': active,
+  shortlisted: positive,
+  'aptitude-test': active,
+  'technical-interview': active,
+  'hr-interview': active,
+  selected: positiveSolid,
+  rejected: negativeSolid,
+  'on-hold': active,
+  withdrawn: neutral,
+  pending: active,
+  pass: positive,
+  fail: negative,
+  'not-conducted': neutral,
+  open: positive,
+  draft: neutral,
+  'applications-closed': active,
+  'in-progress': active,
+  completed: positive,
+  cancelled: negative,
+  placed: positiveSolid,
+  placed_multiple: positiveSolid,
+  not_placed: neutral,
+  'full-time': positive,
+  internship: active,
+  online: active,
+  offline: neutral,
 }
 
 export function StatusBadge({ status, className }: { status: string; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize',
-        statusClasses[status] || 'bg-slate-100 text-slate-700',
+        'inline-flex items-center whitespace-nowrap rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em]',
+        statusClasses[status] || neutral,
         className
       )}
     >
