@@ -99,7 +99,7 @@ export function AnnouncementsModule() {
             <Card key={announcement.id} className="p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-100 text-amber-700">
                     <Megaphone className="h-5 w-5" />
                   </span>
                   <div>
@@ -120,7 +120,7 @@ export function AnnouncementsModule() {
                     </p>
                   </div>
                 </div>
-                <button onClick={() => handleDelete(announcement)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete announcement">
+                <button onClick={() => handleDelete(announcement)} className="inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete announcement">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
@@ -143,7 +143,7 @@ export function AnnouncementsModule() {
         }
       >
         <form id="announcement-form" onSubmit={submit} className="space-y-4">
-          {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
           <Input label="Title" required value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="Application deadline approaching" />
           <Textarea label="Message" required rows={4} value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder="Write the announcement students should see." />
           <div className="grid gap-4 sm:grid-cols-2">

@@ -52,19 +52,18 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-gradient-to-r from-slate-950 to-indigo-950 p-6 text-white shadow-sm">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="rounded-md border border-ink bg-ink p-6 text-white">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-indigo-300">Placement operations</p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight">
-              Good to see you, {session?.name?.split(' ')[0] || 'Officer'}.
+            <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+              Good to see you, {session?.name || 'Officer'}.
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
               {openDrives} drives are live, {pendingApplications} applications need attention and{' '}
               {upcomingInterviews.length} interviews are coming up.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="inverseOutline" onClick={() => onNavigate('applications')}>
               Review applications
             </Button>
@@ -76,22 +75,25 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-        <StatCard label="Registered students" value={data.students.length} icon={<Users className="h-5 w-5" />} hint="Across all departments" />
-        <StatCard label="Partner companies" value={data.companies.length} icon={<Building2 className="h-5 w-5" />} tone="sky" hint="Recruiter directory" />
-        <StatCard label="Open drives" value={openDrives} icon={<Briefcase className="h-5 w-5" />} tone="violet" hint={`${data.drives.length} total drives`} />
-        <StatCard label="Applications" value={data.applications.length} icon={<ClipboardList className="h-5 w-5" />} tone="amber" hint={`${pendingApplications} awaiting action`} />
-        <StatCard label="Students placed" value={placed} icon={<Trophy className="h-5 w-5" />} tone="emerald" hint={`${data.placements.length} offers recorded`} />
-        <StatCard label="Placement rate" value={`${percent(placed, data.students.length)}%`} icon={<GraduationCap className="h-5 w-5" />} tone="rose" hint="Of registered students" />
+        <StatCard label="Registered students" value={data.students.length} icon={<Users className="h-4 w-4" />} hint="Across all departments" />
+        <StatCard label="Partner companies" value={data.companies.length} icon={<Building2 className="h-4 w-4" />} tone="sky" hint="Recruiter directory" />
+        <StatCard label="Open drives" value={openDrives} icon={<Briefcase className="h-4 w-4" />} tone="violet" hint={`${data.drives.length} total drives`} />
+        <StatCard label="Applications" value={data.applications.length} icon={<ClipboardList className="h-4 w-4" />} tone="amber" hint={`${pendingApplications} awaiting action`} />
+        <StatCard label="Students placed" value={placed} icon={<Trophy className="h-4 w-4" />} tone="emerald" hint={`${data.placements.length} offers recorded`} />
+        <StatCard label="Placement rate" value={`${percent(placed, data.students.length)}%`} icon={<GraduationCap className="h-4 w-4" />} tone="rose" hint="Of registered students" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
-          <CardHeader className="flex items-center justify-between">
+          <CardHeader className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Recent applications</h2>
-              <p className="text-xs text-slate-500">Latest student applications across all drives</p>
+              <h2 className="font-display text-lg font-semibold leading-tight text-ink">Recent applications</h2>
+              <p className="mt-0.5 text-xs text-slate-500">Latest student applications across all drives</p>
             </div>
-            <button onClick={() => onNavigate('applications')} className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+            <button
+              onClick={() => onNavigate('applications')}
+              className="inline-flex min-h-11 items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--house)] hover:text-[var(--house-strong)]"
+            >
               View all <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </CardHeader>
@@ -103,7 +105,7 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                  <thead className="bg-slate-50">
                     <tr>
                       <th className="px-5 py-3 font-medium">Student</th>
                       <th className="px-5 py-3 font-medium">Company</th>
@@ -116,14 +118,14 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                       const student = data.students.find((entry) => entry.id === application.studentId)
                       const company = data.companies.find((entry) => entry.id === application.companyId)
                       return (
-                        <tr key={application.id} className="hover:bg-slate-50/60">
+                        <tr key={application.id} className="transition-colors duration-150 hover:bg-slate-50/70">
                           <td className="px-5 py-3">
-                            <p className="font-medium text-slate-900">{student?.fullName || 'Unknown student'}</p>
+                            <p className="font-medium text-ink">{student?.fullName || 'Unknown student'}</p>
                             <p className="text-xs text-slate-500">{student?.department}</p>
                           </td>
                           <td className="px-5 py-3 text-slate-600">{company?.name || '—'}</td>
                           <td className="px-5 py-3"><StatusBadge status={application.status} /></td>
-                          <td className="px-5 py-3 text-xs text-slate-500">{formatDate(application.lastUpdated)}</td>
+                          <td className="px-5 py-3 font-mono text-xs text-slate-500">{formatDate(application.lastUpdated)}</td>
                         </tr>
                       )
                     })}
@@ -136,10 +138,10 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
 
         <Card>
           <CardHeader>
-            <h2 className="text-sm font-semibold text-slate-900">Application pipeline</h2>
-            <p className="text-xs text-slate-500">Current status distribution</p>
+            <h2 className="font-display text-lg font-semibold leading-tight text-ink">Application pipeline</h2>
+            <p className="mt-0.5 text-xs text-slate-500">Current status distribution</p>
           </CardHeader>
-          <CardBody className="space-y-3">
+          <CardBody className="space-y-4">
             {Object.keys(statusCounts).length === 0 ? (
               <p className="text-sm text-slate-500">No applications recorded.</p>
             ) : (
@@ -147,13 +149,13 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                 .sort(([, a], [, b]) => b - a)
                 .map(([status, count]) => (
                   <div key={status}>
-                    <div className="mb-1 flex items-center justify-between text-xs">
+                    <div className="mb-1.5 flex items-center justify-between text-xs">
                       <span className="capitalize text-slate-600">{status.replace(/-/g, ' ')}</span>
-                      <span className="font-semibold text-slate-900">{count}</span>
+                      <span className="font-mono font-medium tabular-nums text-ink">{count}</span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div className="h-1.5 overflow-hidden bg-slate-100">
                       <div
-                        className="h-full rounded-full bg-indigo-500"
+                        className="h-full bg-[var(--house)]"
                         style={{ width: `${percent(count, data.applications.length)}%` }}
                       />
                     </div>
@@ -168,8 +170,8 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
         <Card>
           <CardHeader className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Upcoming interviews</h2>
-              <p className="text-xs text-slate-500">Next scheduled rounds</p>
+              <h2 className="font-display text-lg font-semibold leading-tight text-ink">Upcoming interviews</h2>
+              <p className="mt-0.5 text-xs text-slate-500">Next scheduled rounds</p>
             </div>
             <CalendarDays className="h-4 w-4 text-slate-400" />
           </CardHeader>
@@ -181,12 +183,12 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
                 const student = data.students.find((entry) => entry.id === interview.studentId)
                 const company = data.companies.find((entry) => entry.id === interview.companyId)
                 return (
-                  <div key={interview.id} className="rounded-lg border border-slate-100 p-3">
+                  <div key={interview.id} className="rounded-md border border-slate-100 p-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-medium text-slate-900">{student?.fullName || 'Student'}</p>
+                      <p className="text-sm font-medium text-ink">{student?.fullName || 'Student'}</p>
                       <Badge variant="info">{interview.round}</Badge>
                     </div>
-                    <p className="mt-1 text-xs text-slate-500">{company?.name} · {formatDate(interview.date)} · {interview.time}</p>
+                    <p className="mt-1.5 text-xs text-slate-500">{company?.name} · {formatDate(interview.date)} · {interview.time}</p>
                   </div>
                 )
               })
@@ -196,18 +198,18 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
 
         <Card>
           <CardHeader>
-            <h2 className="text-sm font-semibold text-slate-900">Department placement</h2>
-            <p className="text-xs text-slate-500">Placed vs registered students</p>
+            <h2 className="font-display text-lg font-semibold leading-tight text-ink">Department placement</h2>
+            <p className="mt-0.5 text-xs text-slate-500">Placed vs registered students</p>
           </CardHeader>
           <CardBody className="space-y-4">
             {departmentStats.map((stat) => (
               <div key={stat.department}>
-                <div className="mb-1 flex items-center justify-between text-xs">
+                <div className="mb-1.5 flex items-center justify-between text-xs">
                   <span className="text-slate-600">{stat.department}</span>
-                  <span className="font-semibold text-slate-900">{stat.placed}/{stat.total}</span>
+                  <span className="font-mono font-medium tabular-nums text-ink">{stat.placed}/{stat.total}</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${percent(stat.placed, stat.total)}%` }} />
+                <div className="h-1.5 overflow-hidden bg-slate-100">
+                  <div className="h-full bg-emerald-600" style={{ width: `${percent(stat.placed, stat.total)}%` }} />
                 </div>
               </div>
             ))}
@@ -217,8 +219,8 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
         <Card>
           <CardHeader className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Notifications</h2>
-              <p className="text-xs text-slate-500">{unread.length} unread updates</p>
+              <h2 className="font-display text-lg font-semibold leading-tight text-ink">Notifications</h2>
+              <p className="mt-0.5 text-xs text-slate-500">{unread.length} unread updates</p>
             </div>
             <Bell className="h-4 w-4 text-slate-400" />
           </CardHeader>
@@ -227,12 +229,12 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
               .filter((notification) => notification.userId === session?.userId)
               .slice(0, 4)
               .map((notification) => (
-                <div key={notification.id} className="rounded-lg border border-slate-100 p-3">
-                  <div className="flex items-start gap-2">
-                    {!notification.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-500" />}
+                <div key={notification.id} className="rounded-md border border-slate-100 p-3.5">
+                  <div className="flex items-start gap-2.5">
+                    {!notification.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-[1px] bg-[var(--house)]" />}
                     <div>
-                      <p className="text-sm font-medium text-slate-900">{notification.title}</p>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{notification.message}</p>
+                      <p className="text-sm font-medium text-ink">{notification.title}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-5 text-slate-500">{notification.message}</p>
                     </div>
                   </div>
                 </div>
@@ -246,8 +248,8 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
 
       <Card>
         <CardHeader>
-          <h2 className="text-sm font-semibold text-slate-900">Quick actions</h2>
-          <p className="text-xs text-slate-500">Jump straight into the most common tasks</p>
+          <h2 className="font-display text-lg font-semibold leading-tight text-ink">Quick actions</h2>
+          <p className="mt-0.5 text-xs text-slate-500">Jump straight into the most common tasks</p>
         </CardHeader>
         <CardBody className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -261,14 +263,14 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (id: string) => voi
               <button
                 key={action.id}
                 onClick={() => onNavigate(action.id)}
-                className="flex items-start gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-indigo-200 hover:bg-indigo-50/50"
+                className="lift-hover flex items-start gap-3 rounded-md border border-rule p-3.5 text-left hover:border-slate-300 hover:bg-white active:scale-[0.99]"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[var(--house)]">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span>
-                  <span className="block text-sm font-medium text-slate-900">{action.label}</span>
-                  <span className="block text-xs text-slate-500">{action.description}</span>
+                  <span className="block text-sm font-semibold text-ink">{action.label}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-slate-500">{action.description}</span>
                 </span>
               </button>
             )

@@ -93,9 +93,9 @@ export function ApplicationsModule() {
 
       <div className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {statusCounts.slice(0, 5).map((entry) => (
-          <div key={entry.status} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+          <div key={entry.status} className="rounded-md border border-slate-200 bg-white px-3 py-2">
             <p className="text-[11px] uppercase tracking-wide text-slate-500">{labelize(entry.status)}</p>
-            <p className="text-lg font-bold text-slate-900">{entry.count}</p>
+            <p className="font-display text-lg font-semibold text-ink">{entry.count}</p>
           </div>
         ))}
       </div>
@@ -177,17 +177,17 @@ export function ApplicationsModule() {
         {selected && (
           <div className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Student</p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">{data.students.find((entry) => entry.id === selected.studentId)?.fullName}</p>
                 <p className="text-xs text-slate-500">CGPA {data.students.find((entry) => entry.id === selected.studentId)?.cgpa}</p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Drive</p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">{data.drives.find((entry) => entry.id === selected.driveId)?.title}</p>
                 <p className="text-xs text-slate-500">{data.drives.find((entry) => entry.id === selected.driveId)?.role}</p>
               </div>
-              <div className="rounded-lg bg-slate-50 p-3">
+              <div className="rounded-md bg-slate-50 p-3">
                 <p className="text-xs text-slate-500">Applied on</p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">{formatDate(selected.appliedDate)}</p>
                 <p className="text-xs text-slate-500">Updated {formatDate(selected.lastUpdated)}</p>
@@ -209,7 +209,7 @@ export function ApplicationsModule() {
               rows={4}
             />
 
-            <div className="rounded-lg border border-slate-200 p-3 text-xs text-slate-500">
+            <div className="rounded-md border border-slate-200 p-3 text-xs text-slate-500">
               The student receives an in-app notification whenever the application status is updated.
             </div>
           </div>
